@@ -1,0 +1,146 @@
+{
+  "name": "Share a text file for one day",
+  "nodes": [
+    {
+      "id": "e377ed1b-d875-42b5-abc0-000000000000",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "e377ed1b-d875-42b5-abc0-000000000001",
+      "name": "Prepare report",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "report-text",
+              "name": "report",
+              "value": "Example project report",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "e377ed1b-d875-42b5-abc0-000000000002",
+      "name": "Create report file",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "report",
+        "options": {
+          "fileName": "Report.txt"
+        }
+      }
+    },
+    {
+      "id": "e377ed1b-d875-42b5-abc0-000000000003",
+      "name": "Share File",
+      "type": "n8n-nodes-fileferry.fileFerry",
+      "typeVersion": 1,
+      "position": [
+        720,
+        0
+      ],
+      "parameters": {
+        "operation": "share",
+        "binaryPropertyName": "data",
+        "keepForDays": 1,
+        "options": {}
+      }
+    },
+    {
+      "id": "e377ed1b-d875-42b5-abc0-000000000004",
+      "name": "Output Download URL",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        960,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "download-url",
+              "name": "downloadUrl",
+              "value": "={{ $json.downloadUrl }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Prepare report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare report": {
+      "main": [
+        [
+          {
+            "node": "Create report file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create report file": {
+      "main": [
+        [
+          {
+            "node": "Share File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Share File": {
+      "main": [
+        [
+          {
+            "node": "Output Download URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {}
+}

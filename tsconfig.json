@@ -1,0 +1,17 @@
+{
+	"compilerOptions": {
+		"strict": true,
+		"target": "ES2022",
+		"module": "CommonJS",
+		"moduleResolution": "Node",
+		"lib": ["ES2022", "DOM"],
+		"types": ["node"],
+		"rootDir": ".",
+		"outDir": "dist",
+		"skipLibCheck": true,
+		"esModuleInterop": true,
+		"forceConsistentCasingInFileNames": true,
+		"resolveJsonModule": true
+	},
+	"include": ["nodes/**/*.ts", "credentials/**/*.ts", "nodes/**/*.json"]
+}

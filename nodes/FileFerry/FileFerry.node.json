@@ -1,0 +1,20 @@
+{
+  "node": "n8n-nodes-fileferry.fileFerry",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": [
+    "Data & Storage"
+  ],
+  "resources": {
+    "credentialDocumentation": [
+      {
+        "url": "https://fileferry.tinysmartapps.com/n8n/#connect"
+      }
+    ],
+    "primaryDocumentation": [
+      {
+        "url": "https://fileferry.tinysmartapps.com/n8n/"
+      }
+    ]
+  }
+}
