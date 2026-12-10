@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-fileferry",
-  "version": "0.1.1",
+  "version": "1.0.0",
   "description": "Upload binary files to FileFerry and return expiring download links with optional password protection.",
   "license": "MIT",
   "author": {
