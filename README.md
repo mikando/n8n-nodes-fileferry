@@ -23,12 +23,6 @@ Files must be non-empty. The node buffers each upload in worker memory. Use **Us
 
 [FileFerry integration guide](https://fileferry.tinysmartapps.com/n8n/)
 
-## Development and release
-
-Use Node.js 24. Run `npm ci`, `npm run lint`, and `npm test` (which builds the package). Run `npm pack` to generate an installable archive.
-
-The GitHub Actions workflow `publish.yml` publishes a matching `vX.Y.Z` tag to npm with provenance. Configure npm trusted publishing for `mikando/n8n-nodes-fileferry` and workflow `publish.yml` before pushing a release tag. Submit the published version through the [n8n Creator Portal](https://creators.n8n.io/nodes).
-
 ## License
 
 MIT. See [LICENSE](LICENSE).
